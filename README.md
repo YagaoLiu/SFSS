@@ -4,6 +4,18 @@
 
 Here is a C++ implementation for *Shortest Fully-Sanitized String* with integer alphabet.
 
+## Fixes in this version (December 2026) ##
+
+This version corrects two bugs of the previous one:
+
+1. **Replacement of `#`** (`ssfs.h`, `main.cpp`). The search for the string that replaces a `#` could stop at states that lead to a sensitive pattern, and it always inserted at least one letter. As a result, the output could contain sensitive patterns or be longer than necessary. The valid end states are now computed exactly, and the two sides of a `#` are joined directly or with an overlap whenever this is possible.
+
+2. **TFS** (`function.cpp`). An off-by-one error in the test that decides whether two parts of the string can be merged without a `#` is corrected. It could change a length-`k` substring that is not sensitive or leave an unnecessary `#`.
+
+If a `#` cannot be replaced, which means that the string has no fully-sanitized version, it is kept in the output as the integer `a+50`, and the number of such cases is printed on the standard error.
+
+The TFS strings in `Influenza/tfs_res.tar.gz` and `protein/res` have been regenerated with this version: six of the 45 Influenza files and `prot_r50_res.tfs` changed.
+
 ## Compile ##
 
 Run `make` to compile.
