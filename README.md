@@ -44,7 +44,3 @@ This version corrects two bugs of the previous one:
 ## Citation ##
 
 Giulia Bernardini, Chang Liu, Grigorios Loukides, Alberto Marchetti-Spaccamela, Solon P. Pissis, Leen Stougie, and Michelle Sweering. Missing value replacement in strings and applications. *Data Mining and Knowledge Discovery*, 39(2):12, 2025. https://doi.org/10.1007/s10618-024-01074-3
-
-If a `#` cannot be replaced, which means that the string has no fully-sanitized version, it is kept in the output as the integer `a+50`, and the number of such cases is printed on the standard error.
-
-The TFS strings in `Influenza/tfs_res.tar.gz` and `protein/res` have been regenerated with this version: six of the 45 Influenza files and `prot_r50_res.tfs` changed.
