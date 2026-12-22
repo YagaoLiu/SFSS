@@ -37,8 +37,8 @@ unsigned int sut( vector<int>& x, int * C, int k, int hash, vector<int>& y)
             y[l++]=x[j++];
         if ( C[p] == 1 && C[c] == 0 )
         {
-			vector<int> xc(x.begin()+c-1,x.begin()+c+k-2);
-			vector<int> xf(x.begin()+f-1,x.begin()+f+k-2);
+			vector<int> xc(x.begin()+c,x.begin()+c+k-1);
+			vector<int> xf(x.begin()+f,x.begin()+f+k-1);
             if ( xc == xf)	y[l++] = x[j++];
             else
             {

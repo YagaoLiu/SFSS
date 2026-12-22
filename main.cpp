@@ -77,6 +77,7 @@ int main(int argc, char* argv[]){
 	ofstream ssfs_results;
 	ofstream time_record;
 	int occ = 0;
+	int unsolved = 0;
 	time_record.open("sut_time.txt");
 	ssfs_results.open(argv[7]);
 	for(int i = 0; i < N; i++){
@@ -121,12 +122,18 @@ int main(int argc, char* argv[]){
 						vector<int> prefix( (found-k+1) < s.begin()? s.begin(): (found-k+1),found);
 						vector<int> suffix( found+1, (found+k)>s.end()?(s.end()):(found+k) );
 						vector<int> replace;
-						if(Q.BFS(prefix,suffix, replace)){
-							s.erase(found);
-							s.insert(found, replace.begin(), replace.end());
+						int overlap = 0;
+						if(Q.BFS(prefix,suffix, replace, overlap)){
+							//delete # and the last overlap letters before it, then insert the replacement
+							location -= overlap;
+							s.erase(s.begin()+location, s.begin()+location+overlap+1);
+							s.insert(s.begin()+location, replace.begin(), replace.end());
+							found = find(s.begin()+location, s.end(),hash);
+						}else{
+							//no replacement exists: # is kept
+							unsolved++;
+							found = find(s.begin()+location+1, s.end(),hash);
 						}
-
-						found = find(s.begin()+location, s.end(),hash);
 					}
 				}
 				resS[i] = s;
@@ -145,6 +152,8 @@ int main(int argc, char* argv[]){
 	}
 	ssfs_results.close();
 	time_record << duration.count() << endl;
+	if(unsolved > 0)
+		cerr << unsolved << " occurrence(s) of # have no replacement and are kept as " << alphabet_size+50 << endl;
 }		
 
 
